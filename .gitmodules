@@ -1,0 +1,6 @@
+[submodule "client/third_party/imgui"]
+	path = client/third_party/imgui
+	url = https://github.com/ocornut/imgui.git
+[submodule "client/third_party/minhook"]
+	path = client/third_party/minhook
+	url = https://github.com/TsudaKageyu/minhook.git

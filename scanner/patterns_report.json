@@ -1,0 +1,519 @@
+[
+  {
+    "name": "CClientEffectRegistration_s_pHead",
+    "module": "client.dll",
+    "pattern": "48 8B 1D ?? ?? ?? ?? 48 85 DB 74 ?? 0F 1F 40 ?? 48 8B 0B",
+    "rip_disp_offset": 3,
+    "note": "mov rbx,[rip+s_pHead]; 51-byte pattern unchanged on 2026-12-14 build",
+    "matches": [
+      {
+        "rva": "0x39bd10",
+        "va_preferred": "0x18039bd10",
+        "target_rva": "0xa5a288",
+        "target_va_preferred": "0x180a5a288"
+      }
+    ],
+    "count": 1
+  },
+  {
+    "name": "CheckForSequenceChange",
+    "module": "client.dll",
+    "pattern": "48 85 D2 0F 84 ?? ?? ?? ?? 48 89 6C 24 ?? 48 89 74 24 ?? 48 89 7C 24",
+    "rip_disp_offset": null,
+    "note": "hook target (void*, CStudioHdr*, int, bool, bool); unchanged",
+    "matches": [
+      {
+        "rva": "0x2d6340",
+        "va_preferred": "0x1802d6340"
+      }
+    ],
+    "count": 1
+  },
+  {
+    "name": "CL_Move",
+    "module": "engine.dll",
+    "pattern": "48 89 5C 24 20 55 48 8D AC 24 ?? ?? ?? ?? B8 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 2B E0 83 3D ?? ?? ?? ?? 02 0F B6 DA 0F 29 B4 24",
+    "rip_disp_offset": null,
+    "note": "UPDATED: prologue changed (mov [rsp+20],rbx; push rbp). Signature: void __fastcall(float xmm0, bool edx)",
+    "old_pattern": "40 55 53 48 8D AC 24 ?? ?? ?? ?? B8 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 2B E0 0F 29 B4 24",
+    "matches": [
+      {
+        "rva": "0x9c1d0",
+        "va_preferred": "0x18009c1d0"
+      }
+    ],
+    "count": 1
+  },
+  {
+    "name": "predictionRandomSeed",
+    "module": "client.dll",
+    "pattern": "0F B6 1D ?? ?? ?? ?? 0F 29 74 24",
+    "rip_disp_offset": 3,
+    "note": "movzx ebx,[rip+predictionRandomSeed]; unchanged",
+    "matches": [
+      {
+        "rva": "0x368c55",
+        "va_preferred": "0x180368c55",
+        "target_rva": "0x87d080",
+        "target_va_preferred": "0x18087d080"
+      }
+    ],
+    "count": 1
+  },
+  {
+    "name": "predictionPlayer",
+    "module": "client.dll",
+    "pattern": "44 89 15 ?? ?? ?? ?? 66 0F 6E 87",
+    "rip_disp_offset": 3,
+    "note": "mov [rip+predictionPlayer],r10d; unchanged",
+    "matches": [
+      {
+        "rva": "0x2b95b1",
+        "va_preferred": "0x1802b95b1",
+        "target_rva": "0x87d0e8",
+        "target_va_preferred": "0x18087d0e8"
+      }
+    ],
+    "count": 1
+  },
+  {
+    "name": "IMoveHelper",
+    "module": "client.dll",
+    "pattern": "48 8B 0D ?? ?? ?? ?? 48 8B 01 FF 50 ?? 48 8B 03 48 8B CB FF 90 ?? ?? ?? ?? 48 8B 4B",
+    "rip_disp_offset": 3,
+    "note": "mov rcx,[rip+moveHelper]; unchanged",
+    "matches": [
+      {
+        "rva": "0x253e7f",
+        "va_preferred": "0x180253e7f",
+        "target_rva": "0xa302c8",
+        "target_va_preferred": "0x180a302c8"
+      }
+    ],
+    "count": 1
+  },
+  {
+    "name": "CClientState",
+    "module": "engine.dll",
+    "pattern": "48 8D 0D ?? ?? ?? ?? C6 05 ?? ?? ?? ?? ?? E8 ?? ?? ?? ?? E8",
+    "rip_disp_offset": 3,
+    "note": "lea rcx,[rip+CClientState]; unchanged",
+    "matches": [
+      {
+        "rva": "0x1cc664",
+        "va_preferred": "0x1801cc664",
+        "target_rva": "0x656200",
+        "target_va_preferred": "0x180656200"
+      }
+    ],
+    "count": 1
+  },
+  {
+    "name": "ISurface_StartDrawing",
+    "module": "vguimatsurface.dll",
+    "pattern": "40 53 56 57 48 83 EC ?? 48 8B F9 80",
+    "rip_disp_offset": null,
+    "note": "function entry; unchanged",
+    "matches": [
+      {
+        "rva": "0x1c110",
+        "va_preferred": "0x18001c110"
+      }
+    ],
+    "count": 1
+  },
+  {
+    "name": "ISurface_FinishDrawing",
+    "module": "vguimatsurface.dll",
+    "pattern": "40 53 48 83 EC 20 33 C9 E8 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 48 8B 01 FF 90 10 03 00 00",
+    "rip_disp_offset": null,
+    "note": "TIGHTENED: old pattern matched 3 functions in the new build; this selects the correct one",
+    "old_pattern": "40 53 48 83 EC ?? 33 C9",
+    "matches": [
+      {
+        "rva": "0x17130",
+        "va_preferred": "0x180017130"
+      }
+    ],
+    "count": 1
+  },
+  {
+    "name": "PredictionCopy_TransferData",
+    "module": "client.dll",
+    "pattern": "48 89 5C 24 ?? 48 89 6C 24 ?? 48 89 74 24 ?? 57 48 83 EC ?? FF 05",
+    "rip_disp_offset": null,
+    "note": "function entry; unchanged",
+    "matches": [
+      {
+        "rva": "0x2bc7a0",
+        "va_preferred": "0x1802bc7a0"
+      }
+    ],
+    "count": 1
+  },
+  {
+    "name": "GetInterpolationTime",
+    "module": "engine.dll",
+    "pattern": "48 83 EC ?? 48 8B 05 ?? ?? ?? ?? 48 85 C0 75 ?? 48 8B 0D ?? ?? ?? ?? 48 8D 15",
+    "rip_disp_offset": null,
+    "note": "UPDATED: compiler now uses rax instead of rcx for the first lazy-loaded ConVar pointer (cl_interp_ratio / cl_interp)",
+    "old_pattern": "48 83 EC ?? 48 8B 0D ?? ?? ?? ?? 48 85 C9 75 ?? 48 8B 0D",
+    "matches": [
+      {
+        "rva": "0xb1740",
+        "va_preferred": "0x1800b1740"
+      }
+    ],
+    "count": 1
+  },
+  {
+    "name": "CL_RunPrediction",
+    "module": "engine.dll",
+    "pattern": "48 83 EC ?? 83 3D ?? ?? ?? ?? ?? 75 ?? 83 3D",
+    "rip_disp_offset": null,
+    "note": "function entry; unchanged",
+    "matches": [
+      {
+        "rva": "0xa1220",
+        "va_preferred": "0x1800a1220"
+      }
+    ],
+    "count": 1
+  },
+  {
+    "name": "Studio_GetBoneCache",
+    "module": "client.dll",
+    "pattern": "48 89 5C 24 ?? 57 48 83 EC ?? 48 8B F9 FF 15 ?? ?? ?? ?? 8B D8 48 8B 05 ?? ?? ?? ?? 48 3B D8 74 ?? 45 33 C0 48 8D 0D ?? ?? ?? ?? 8B D3 FF 15 ?? ?? ?? ?? 84 C0 75 ?? F3 90 45 33 C0 48 8D 0D ?? ?? ?? ?? 8B D3 FF 15 ?? ?? ?? ?? EB ?? 90 8B 05 ?? ?? ?? ?? FF C0 89 05 ?? ?? ?? ?? 48 8B D7 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 8B 15",
+    "rip_disp_offset": null,
+    "note": "UPDATED: early register allocation changed (mov ebx,eax; mov rax,[global]; cmp rbx,rax); tail still picks the correct lookup",
+    "old_pattern": "48 89 5C 24 ?? 57 48 83 EC ?? 48 8B F9 FF 15 ?? ?? ?? ?? 8B 15 ?? ?? ?? ?? 48 8B D8 3B C2 74 ?? 45 33 C0 48 8D 0D ?? ?? ?? ?? 8B D3 FF 15 ?? ?? ?? ?? 84 C0 75 ?? F3 90 45 33 C0 48 8D 0D ?? ?? ?? ?? 8B D3 FF 15 ?? ?? ?? ?? EB ?? 90 8B 05 ?? ?? ?? ?? FF C0 89 05 ?? ?? ?? ?? 48 8B D7 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 8B 15",
+    "matches": [
+      {
+        "rva": "0x191260",
+        "va_preferred": "0x180191260"
+      }
+    ],
+    "count": 1
+  },
+  {
+    "name": "CLC_Move_vtable",
+    "module": "engine.dll",
+    "pattern": "48 8D 05 ?? ?? ?? ?? 48 C7 44 24 70 00 00 00 00 48 89 44 24 60 E8 ?? ?? ?? ?? 48 8D 4D B0 E8",
+    "rip_disp_offset": 3,
+    "note": "UPDATED: lea rax,[rip+CLC_Move::vftable] inside CL_Move; getAbsAddr() on the match yields the vtable",
+    "old_pattern": "48 8D 05 ?? ?? ?? ?? 4C 89 74 24 ?? BE",
+    "matches": [
+      {
+        "rva": "0x9c353",
+        "va_preferred": "0x18009c353",
+        "target_rva": "0x3a2b68",
+        "target_va_preferred": "0x1803a2b68"
+      }
+    ],
+    "count": 1
+  },
+  {
+    "name": "CInput_global",
+    "module": "client.dll",
+    "pattern": "48 8B 0D ?? ?? ?? ?? 48 8B 01 FF 90 ?? ?? ?? ?? 85 C0 0F 85 ?? ?? ?? ?? E8 ?? ?? ?? ??",
+    "rip_disp_offset": 3,
+    "kind": "slot",
+    "target_rva": "0x896b90",
+    "object_rva": "0xa4b830",
+    "note": "resolves to CInput* global pointer (slot 0x896B90 -> CHLInput instance). Old zxcmodule vmt[client][21]+0x3F formula still lands here, but this is direct",
+    "matches": [
+      {
+        "rva": "0x72a0c",
+        "va_preferred": "0x180072a0c",
+        "target_rva": "0x896b90",
+        "target_va_preferred": "0x180896b90"
+      }
+    ],
+    "count": 1
+  },
+  {
+    "name": "ClientMode_global",
+    "module": "client.dll",
+    "pattern": "48 8B 0D ?? ?? ?? ?? 48 8B D3 48 8B 01 FF 50 ?? 84 C0 74 ?? 0F B6 83 ?? ?? ?? ??",
+    "rip_disp_offset": 3,
+    "kind": "slot",
+    "target_rva": "0xa47c88",
+    "object_rva": "0x8f5e70",
+    "note": "resolves to ClientModeShared* global pointer (slot 0xA47C88 -> ClientModeGModNormal instance)",
+    "matches": [
+      {
+        "rva": "0x1c5eb5",
+        "va_preferred": "0x1801c5eb5",
+        "target_rva": "0xa47c88",
+        "target_va_preferred": "0x180a47c88"
+      }
+    ],
+    "count": 1
+  },
+  {
+    "name": "GlobalVars_global",
+    "module": "client.dll",
+    "pattern": "48 8B 05 ?? ?? ?? ?? 44 8B 40 ??",
+    "rip_disp_offset": 3,
+    "kind": "slot",
+    "target_rva": "0x8818f8",
+    "object_rva": "0x4d6e60",
+    "note": "resolves to CGlobalVars* global pointer (slot 0x8818F8 -> engine.dll CGlobalVars instance); zxcmodule zxcmodule layout (double curtime@0x10, double interval_per_tick@0x28) matches live memory",
+    "matches": [
+      {
+        "rva": "0x64d47",
+        "va_preferred": "0x180064d47",
+        "target_rva": "0x8818f8",
+        "target_va_preferred": "0x1808818f8"
+      }
+    ],
+    "count": 1
+  },
+  {
+    "name": "ViewRender_global",
+    "module": "client.dll",
+    "pattern": "48 8B 0D ?? ?? ?? ?? 48 8B 01 FF 90 ?? ?? ?? ?? 48 8B 03 48 8D 54 24 ??",
+    "rip_disp_offset": 3,
+    "kind": "slot",
+    "target_rva": "0xa38078",
+    "object_rva": "0xa38100",
+    "note": "resolves to CViewRender* global pointer (slot 0xA38078 -> CViewRender instance)",
+    "matches": [
+      {
+        "rva": "0x1770b8",
+        "va_preferred": "0x1801770b8",
+        "target_rva": "0xa38078",
+        "target_va_preferred": "0x180a38078"
+      }
+    ],
+    "count": 1
+  },
+  {
+    "name": "EntityList_global",
+    "module": "client.dll",
+    "pattern": "48 8B 0D ?? ?? ?? ?? 48 8D 15 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8D 0D ?? ?? ?? ??",
+    "rip_disp_offset": 3,
+    "kind": "slot",
+    "target_rva": "0x881f70",
+    "object_rva": "0x964d10",
+    "note": "resolves to IClientEntityList*/CClientEntityList* global pointer (slot 0x881F70 -> instance)",
+    "matches": [
+      {
+        "rva": "0x54684",
+        "va_preferred": "0x180054684",
+        "target_rva": "0x881f70",
+        "target_va_preferred": "0x180881f70"
+      }
+    ],
+    "count": 1
+  },
+  {
+    "name": "Prediction_global",
+    "module": "client.dll",
+    "pattern": "48 8B 0D ?? ?? ?? ?? 48 8B 01 FF 50 ?? 84 C0 74 ?? B2 01",
+    "rip_disp_offset": 3,
+    "kind": "slot",
+    "target_rva": "0x8680c8",
+    "object_rva": "0x8f6520",
+    "note": "resolves to CPrediction*/CGMODPrediction* global pointer (slot 0x8680C8 -> CGMODPrediction instance)",
+    "matches": [
+      {
+        "rva": "0xd9ac5",
+        "va_preferred": "0x1800d9ac5",
+        "target_rva": "0x8680c8",
+        "target_va_preferred": "0x1808680c8"
+      }
+    ],
+    "count": 1
+  },
+  {
+    "name": "GameMovement_global",
+    "module": "client.dll",
+    "pattern": "48 8B 0D ?? ?? ?? ?? 48 8B D7 4C 8B 05 ?? ?? ?? ??",
+    "rip_disp_offset": 3,
+    "kind": "slot",
+    "target_rva": "0x896b88",
+    "object_rva": "0xa49b90",
+    "note": "resolves to IGameMovement*/CHL2GameMovement* global pointer (slot 0x896B88 -> instance)",
+    "matches": [
+      {
+        "rva": "0x2b986d",
+        "va_preferred": "0x1802b986d",
+        "target_rva": "0x896b88",
+        "target_va_preferred": "0x180896b88"
+      }
+    ],
+    "count": 1
+  },
+  {
+    "name": "CHLClient_instance",
+    "module": "client.dll",
+    "pattern": "48 8D 0D ?? ?? ?? ?? E9 ?? ?? ?? ?? CC 40 55",
+    "rip_disp_offset": 3,
+    "kind": "object",
+    "target_rva": "0x881dc0",
+    "object_rva": null,
+    "note": "resolves directly to the static CHLClient object (0x881DC0); interface pointer = module_base + target_rva (no pointer slot)",
+    "matches": [
+      {
+        "rva": "0x208e13",
+        "va_preferred": "0x180208e13",
+        "target_rva": "0x881dc0",
+        "target_va_preferred": "0x180881dc0"
+      }
+    ],
+    "count": 1
+  },
+  {
+    "name": "EngineClient_global",
+    "module": "engine.dll",
+    "pattern": "48 8B 0D ?? ?? ?? ?? 48 85 C9 75 ?? B0 01",
+    "rip_disp_offset": 3,
+    "kind": "slot",
+    "target_rva": "0x49d3b8",
+    "object_rva": "0x49d3c0",
+    "note": "resolves to IEngineClient*/CEngineClient* global pointer (slot 0x49D3B8 -> engine.dll+0x49D3C0 instance)",
+    "matches": [
+      {
+        "rva": "0x1f540",
+        "va_preferred": "0x18001f540",
+        "target_rva": "0x49d3b8",
+        "target_va_preferred": "0x18049d3b8"
+      }
+    ],
+    "count": 1
+  },
+  {
+    "name": "ModelRender_global",
+    "module": "engine.dll",
+    "pattern": "48 8B 0D ?? ?? ?? ?? 48 8B 11 FF 52 ?? 48 83 3D ?? ?? ?? ?? 00",
+    "rip_disp_offset": 3,
+    "kind": "slot",
+    "target_rva": "0x4d8078",
+    "object_rva": "0x4d8080",
+    "note": "resolves to IVModelRender*/CModelRender* global pointer (slot 0x4D8078 -> engine.dll+0x4D8080 instance)",
+    "matches": [
+      {
+        "rva": "0x113a42",
+        "va_preferred": "0x180113a42",
+        "target_rva": "0x4d8078",
+        "target_va_preferred": "0x1804d8078"
+      }
+    ],
+    "count": 1
+  },
+  {
+    "name": "ModelInfo_global",
+    "module": "engine.dll",
+    "pattern": "48 8B 0D ?? ?? ?? ?? 48 8B D0 4C 8B 01 41 FF 50 ?? 44 8B F0 49 8B 85 ?? ?? ?? ??",
+    "rip_disp_offset": 3,
+    "kind": "slot",
+    "target_rva": "0x4f5380",
+    "object_rva": "0x4f5400",
+    "note": "resolves to IVModelInfo*/CModelInfoClient* global pointer (slot 0x4F5380 -> engine.dll+0x4F5400 instance)",
+    "matches": [
+      {
+        "rva": "0x119e5b",
+        "va_preferred": "0x180119e5b",
+        "target_rva": "0x4f5380",
+        "target_va_preferred": "0x1804f5380"
+      }
+    ],
+    "count": 1
+  },
+  {
+    "name": "EngineTrace_global",
+    "module": "engine.dll",
+    "pattern": "48 8B 0D ?? ?? ?? ?? 48 8D 55 ?? F3 0F 11 5C 24 ?? 4C 8D 4D ?? F3 0F 11 64 24 ?? 41 B8 03 40 00 00",
+    "rip_disp_offset": 3,
+    "kind": "slot",
+    "target_rva": "0x4f3bd8",
+    "object_rva": "0x4f3c00",
+    "note": "resolves to IEngineTrace*/CEngineTraceClient* global pointer (slot 0x4F3BD8 -> engine.dll+0x4F3C00 instance)",
+    "matches": [
+      {
+        "rva": "0x2b660",
+        "va_preferred": "0x18002b660",
+        "target_rva": "0x4f3bd8",
+        "target_va_preferred": "0x1804f3bd8"
+      }
+    ],
+    "count": 1
+  },
+  {
+    "name": "Cvar_global",
+    "module": "vstdlib.dll",
+    "pattern": "48 8B 0D ?? ?? ?? ?? 48 8B 01 FF 50 ?? B0 01",
+    "rip_disp_offset": 3,
+    "kind": "slot",
+    "target_rva": "0xeab88",
+    "object_rva": "0x4a020",
+    "note": "resolves to ICvar*/CCvar* global pointer in vstdlib.dll (slot 0xEAB88 -> vstdlib.dll+0x4A020 instance)",
+    "matches": [
+      {
+        "rva": "0xf074",
+        "va_preferred": "0x18000f074",
+        "target_rva": "0xeab88",
+        "target_va_preferred": "0x1800eab88"
+      }
+    ],
+    "count": 1
+  },
+  {
+    "name": "Surface_global",
+    "module": "vguimatsurface.dll",
+    "pattern": "48 8B 0D ?? ?? ?? ?? 8B D5 48 8B 01 FF 90 ?? ?? ?? ?? 48 8B F0",
+    "rip_disp_offset": 3,
+    "kind": "slot",
+    "target_rva": "0x147a60",
+    "object_rva": "0x122bb0",
+    "note": "resolves to ISurface*/CMatSystemSurface* global pointer in vguimatsurface.dll (slot 0x147A60 -> vguimatsurface.dll+0x122BB0 instance)",
+    "matches": [
+      {
+        "rva": "0x117a0",
+        "va_preferred": "0x1800117a0",
+        "target_rva": "0x147a60",
+        "target_va_preferred": "0x180147a60"
+      }
+    ],
+    "count": 1
+  },
+  {
+    "name": "Panel_global",
+    "module": "vgui2.dll",
+    "pattern": "48 8B 0D ?? ?? ?? ?? 4C 8D 4C 24 ?? 4C 8D 44 24 ?? 48 8B 01",
+    "rip_disp_offset": 3,
+    "kind": "slot",
+    "target_rva": "0x86b50",
+    "object_rva": "0x806b0",
+    "note": "resolves to IPanel*/vgui::VPanelWrapper* global pointer in vgui2.dll (slot 0x86B50 -> vgui2.dll+0x806B0 instance)",
+    "matches": [
+      {
+        "rva": "0xdd4d",
+        "va_preferred": "0x18000dd4d",
+        "target_rva": "0x86b50",
+        "target_va_preferred": "0x180086b50"
+      }
+    ],
+    "count": 1
+  },
+  {
+    "name": "LuaShared_global",
+    "module": "lua_shared.dll",
+    "pattern": "48 8B 35 ?? ?? ?? ?? 4C 89 65 ??",
+    "rip_disp_offset": 3,
+    "kind": "slot",
+    "target_rva": "0xb2c00",
+    "object_rva": "0xb2c10",
+    "note": "resolves to ILuaShared*/CLuaShared* global pointer in lua_shared.dll (slot 0xB2C00 -> lua_shared.dll+0xB2C10 instance)",
+    "matches": [
+      {
+        "rva": "0x13955",
+        "va_preferred": "0x180013955",
+        "target_rva": "0xb2c00",
+        "target_va_preferred": "0x1800b2c00"
+      }
+    ],
+    "count": 1
+  }
+]

@@ -1,0 +1,36 @@
+# Build output
+build/
+**/build/
+out/
+x64/
+Debug/
+Release/
+CMakeCache.txt
+CMakeFiles/
+*.sln
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+*.obj
+*.pdb
+*.ilk
+*.lib
+*.exp
+*.dll
+*.exe
+
+# Python
+__pycache__/
+*.pyc
+
+# Logs / local data
+*.log
+client.log
+data/
+
+# OS / editor
+Thumbs.db
+desktop.ini
+.vs/
+.vscode/
+.idea/
