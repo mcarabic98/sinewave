@@ -28,6 +28,9 @@ __pycache__/
 client.log
 data/
 
+# Local assistant instructions
+AGENTS.md
+
 # OS / editor
 Thumbs.db
 desktop.ini
